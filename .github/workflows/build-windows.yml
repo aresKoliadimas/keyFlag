@@ -1,0 +1,25 @@
+name: Windows build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Restore
+        run: dotnet restore KeyFlag.sln
+      - name: Build
+        run: dotnet build KeyFlag.sln -c Release --no-restore
+      - name: Publish self-contained x64
+        run: dotnet publish KeyFlag/KeyFlag.csproj -c Release -r win-x64 --self-contained true -o artifacts/KeyFlag-win-x64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeyFlag-win-x64
+          path: artifacts/KeyFlag-win-x64
