@@ -6,7 +6,7 @@ It uses the Windows APIs `GetForegroundWindow`, `GetWindowThreadProcessId`, and 
 
 ## For Windows users
 
-Download `KeyFlag.exe` from the latest successful run under the repository's **Actions → Windows build → Artifacts**. Extract the downloaded artifact if GitHub provides it as a zip, then double-click `KeyFlag.exe`. It is a self-contained Windows x64 executable; users do not need to install .NET.
+Download `KeyFlag.exe` from the repository's **Releases** page, then double-click it. It is a self-contained Windows x64 executable; users do not need to install .NET.
 
 KeyFlag starts in the notification area. If the icon is hidden, open the tray overflow menu. Right-click the icon to view About or exit. Settings is a disabled placeholder in this release.
 
@@ -36,10 +36,15 @@ Run `artifacts/KeyFlag-win-x64/KeyFlag.exe` on Windows 11. .NET's single-file de
 
 ## Development and validation
 
-The source is designed to cross compile from Ubuntu with the .NET Windows targeting packs restored by the SDK. Actual tray behavior and layout detection must be validated on Windows 11. The GitHub Actions workflow builds on `windows-latest` and uploads the standalone x64 executable as an artifact.
+The source is designed to cross compile from Ubuntu with the .NET Windows targeting packs restored by the SDK. Actual tray behavior and layout detection must be validated on Windows 11. The GitHub Actions workflow builds on `windows-latest`, uploads the standalone x64 executable as an artifact, and attaches it to a GitHub Release when a `v*` tag is pushed.
+
+To publish a user-downloadable release, push a version tag from the commit you want to release:
+
+```bash
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+The workflow builds `KeyFlag.exe` and attaches it to a GitHub Release named for the tag. Future versions should use a new version, such as `v0.1.1`.
 
 Manual Windows validation should cover Greek and English switching with Win+Space, switching between foreground applications with different layouts, unsupported layouts, notification area overflow, and repeated startup and clean shutdown.
-
-## Repository publication
-
-The source tree is ready for a Git repository. It has not been published. Before creating a remote repository, confirm the GitHub owner/account and repository visibility; the recommended initial visibility is private.
